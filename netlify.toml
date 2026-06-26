@@ -1,0 +1,44 @@
+# ─────────────────────────────────────────────
+#  Netlify configuration
+#  Build command: npm run build:all
+#  Publish dir:   dist
+# ─────────────────────────────────────────────
+
+[build]
+  command     = "npm run build:all"
+  publish     = "dist"
+
+# ── Redirect rules so all three sub-apps handle ──
+# ── their own internal routing correctly        ──
+
+# Donation form — /give/* → serve give/index.html
+[[redirects]]
+  from   = "/give/*"
+  to     = "/give/index.html"
+  status = 200
+
+# Admin dashboard — slug/* → serve admin index.html
+[[redirects]]
+  from   = "/tbof-admin-d1MSGv3foDE/*"
+  to     = "/tbof-admin-d1MSGv3foDE/index.html"
+  status = 200
+
+# Common guesses → 404
+[[redirects]]
+  from   = "/dashboard"
+  to     = "/404"
+  status = 404
+
+[[redirects]]
+  from   = "/admin"
+  to     = "/404"
+  status = 404
+
+# Root catch-all → landing (must be last)
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
+
+[build.environment]
+  NODE_VERSION = "20"
